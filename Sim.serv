@@ -111,6 +111,8 @@ set mgr_turninterval 3
 set demography "NnAwSRLaPEMOCqrb"
 set dispersion 3
 set killstack disabled
+lua cmd resupply_action_max_heal = 30
+lua cmd resupply_action_move_cost = 9 -- 1 MP
 set borders SEE_INSIDE
 set multiresearch ENABLED
 
