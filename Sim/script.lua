@@ -55,9 +55,79 @@ function can_resupply(unit)
 end
 
 -- How many hitpoints a unit can heal when it uses the Resupply action
-resupply_action_max_heal = 30
+function get_resupply_action_max_heal()
+  return resupply_action_max_heal or 30
+end
+
+-- How many move fragments that a successful resupply or merge action costs
+function get_resupply_action_move_cost()
+  return resupply_action_move_cost or 9
+end
 
 -- End of settings --
+
+-- Capitalise the first letter of the given string
+function capitalise(s)
+  return s:sub(1, 1):upper() .. s:sub(2)
+end
+
+-- A safe wrapper around a player that will retain useful information about
+-- them in case they are defeated and removed.
+function safe_player(player)
+  local o = {
+    ref = player,
+    id = player.id,
+    name = player.name,
+    nation = player.nation
+  }
+  function o:display_tag()
+    return string.format("%s of the %s [#%d]",
+                         self.name, self.nation:rule_name(), self.id)
+  end
+  function o:tag()
+    return string.format("%s %s [%d]",
+                         self.name, self.nation:rule_name(), self.id)
+  end
+  return o
+end
+
+-- A safe wrapper around a unit that will retain useful information about it
+-- in case it is removed.
+function safe_unit(unit)
+  local o = {
+    ref = unit,
+    id = unit.id,
+    safe_owner = safe_player(unit.owner),
+    utype = unit.utype,
+    tile = unit.tile,
+    link_text = unit:link_text(),
+    tile_link_text = unit:tile_link_text()
+  }
+  function o:display_tag(for_player)
+    for_player = for_player or self.safe_owner.ref
+    local nation = self.safe_owner.ref == for_player and "your" or
+        self.safe_owner.nation:rule_name()
+    local link_text = self.ref and self.ref:exists() and self.link_text or
+        self.tile_link_text
+    return string.format("%s %s [id:%d]", nation, link_text, self.id)
+  end
+  function o:tag()
+    local nation = self.safe_owner.nation:rule_name()
+    local type_name = self.utype:rule_name()
+    return string.format("%s %s [id:%d]", nation, type_name, self.id)
+  end
+  return o
+end
+
+-- Information to display about a unit in notification messages.
+function unit_display_tag(unit, for_player)
+  return safe_unit(unit):display_tag(for_player)
+end
+
+-- How to display a unit in server log messages.
+function unit_tag(unit)
+  return safe_unit(unit):tag()
+end
 
 -- How many hitpoints the unit needs.
 function unit_supplies_needed(unit)
@@ -68,7 +138,8 @@ end
 function best_supplier(tile)
   local best = nil
   for unit in tile:units_iterate() do
-    if is_supplier(unit) and not is_mergeable(unit) then
+    if is_supplier(unit) and (not is_mergeable(unit)) and
+        (not unit:transporter()) then
       if best == nil or best.hp > unit.hp then
         best = unit
       end
@@ -101,67 +172,162 @@ end
 -- Transfer supplies from the supplier to the unit up to the given amount.
 function resupply_by_amount(unit, supplier, amount)
   local heal = math.min(amount, supplier.hp, unit_supplies_needed(unit))
-  if heal <= 0 then return end -- No resupply needed
+  if heal <= 0 then return 0 end -- No resupply needed
   edit.unit_recover_hp(unit, heal)
   edit.unit_damage_hp(supplier, heal, "used", unit.owner)
+  return heal
 end
 
 -- Transfer all supplies possible from the supplier to all suppliable units on
 -- the tile, in round-robin order.
 function resupply_tile(supplier)
+  local received = {}
   while tile_supplies_needed(supplier.tile) > 0 do
     for unit in supplier.tile:units_iterate() do
       if can_resupply(unit) and not is_supplier(unit) then
-        resupply_by_amount(unit, supplier, 1)
-        if not supplier:exists() then 
-          return -- Supply unit is exhausted
+        local heal = resupply_by_amount(unit, supplier, 1)
+        received[unit] = (received[unit] or 0) + heal
+        if not supplier:exists() then
+          return received -- Supply unit is exhausted
         end 
       end
     end
   end
+  return received
 end
 
 -- Unit action to resupply at the targetted supply unit.
 function resupply_action_handler(action, actor, target)
   if action:rule_name() ~= "User Action 1" then return end -- Resupply
-  local actor_name = actor.utype:rule_name()
-  local target_name = target.utype:rule_name()
-  if (is_supplier(target) and can_resupply(actor)) or
-      (is_mergeable(target) and target.utype == actor.utype) then
-    resupply_by_amount(actor, target, resupply_action_max_heal)
+  if actor == target then
+    notify.event(actor.owner, actor.tile, E.UNIT_ILLEGAL_ACTION,
+                 "Units cannot resupply or merge with themselves.")
+    return true
+  end
+  local is_merge = is_mergeable(target) and target.utype == actor.utype
+  if (is_merge or (is_supplier(target) and can_resupply(actor))) then
+    local safe_target = safe_unit(target)
+    local max_heal = get_resupply_action_max_heal()
+    local heal = resupply_by_amount(actor, target, max_heal)
+    actor:moves_left_add(-get_resupply_action_move_cost())
+    local target_owner = safe_target.safe_owner.ref
+    local target_tile = safe_target.tile
+    if is_merge and target:exists() then
+      notify.event(actor.owner, actor.tile, E.UNIT_ACTION_ACTOR_SUCCESS,
+                   "%s transferred %d hitpoints to %s.",
+                   capitalise(safe_target:display_tag(actor.owner)), heal,
+                   unit_display_tag(actor))
+      if target_owner and target_owner:exists() and
+          actor.owner ~= target_owner then
+        notify.event(target_owner, target_tile, E.UNIT_ACTION_ACTOR_SUCCESS,
+                     "%s transferred %d hitpoints to %s.",
+                     safe_target:display_tag(), heal,
+                     unit_display_tag(actor, target_owner))
+      end
+    elseif is_merge then
+      notify.event(actor.owner, actor.tile, E.UNIT_ACTION_ACTOR_SUCCESS,
+                   "%s merged into %s transferring %d hitpoints.",
+                   capitalise(safe_target:display_tag(actor.owner)),
+                   unit_display_tag(actor), heal)
+      if target_owner and target_owner:exists() and
+          actor.owner ~= target_owner then
+        notify.event(target_owner, target_tile, E.UNIT_ACTION_ACTOR_SUCCESS,
+                     "%s merged into %s transferring %d hitpoints.",
+                     capitalise(safe_target:display_tag()),
+                     unit_display_tag(actor, target_owner), heal)
+      end
+    elseif target:exists() then
+      notify.event(actor.owner, actor.tile, E.UNIT_ACTION_ACTOR_SUCCESS,
+                   "%s resupplied %s by %d hitpoints.",
+                   capitalise(safe_target:display_tag(actor.owner)),
+                   unit_display_tag(actor), heal)
+      if target_owner and target_owner:exists() and
+          actor.owner ~= target_owner then
+        notify.event(target_owner, target_tile, E.UNIT_ACTION_ACTOR_SUCCESS,
+                     "%s resupplied %s by %d hitpoints.",
+                     capitalise(safe_target:display_tag()),
+                     unit_display_tag(actor, target_owner), heal)
+      end
+    else
+      notify.event(actor.owner, actor.tile, E.UNIT_ACTION_ACTOR_SUCCESS,
+                   "%s gave the last %d hitpoints of their supplies to %s.",
+                   capitalise(safe_target:display_tag(actor.owner)), heal,
+                   unit_display_tag(actor))
+      if target_owner and target_owner:exists() and
+          actor.owner ~= target_owner then
+        notify.event(target_owner, target_tile, E.UNIT_ACTION_ACTOR_SUCCESS,
+                     "%s gave the last %d hitpoints of their supplies to %s.",
+                     capitalise(safe_target:display_tag()), heal,
+                     unit_display_tag(actor, target_owner))
+      end
+    end
+    return true
   elseif not is_mergeable(actor) and not can_resupply(actor) then
-    log.error("Misconfigured action_enabler for resupply. %s is not a valid actor", 
-        actor_name)
+    log.error(
+      "Misconfigured action_enabler for resupply. %s is not a valid actor",
+      unit_tag(actor)
+    )
   elseif not is_mergeable(target) and not is_supplier(target) then
-    log.error("Misconfigured action_enabler for resupply. %s is not a valid target", 
-        target_name)
+    log.error(
+      "Misconfigured action_enabler for resupply. %s is not a valid target", 
+      unit_tag(target)
+    )
   elseif not is_supplier(target) and target.utype ~= actor.utype then
-    notify.event(actor.owner, actor.tile, E.UNIT_ACTION_FAILED,
+    local target_type = target.utype:rule_name()
+    notify.event(actor.owner, actor.tile, E.UNIT_ILLEGAL_ACTION,
       "A %s can only merge into another %s not resupply a %s",
-      target_name, target_name, actor_name
+      target_type, target_type, actor.utype:rule_name()
     )
   elseif not can_resupply(actor) and target.utype ~= actor.utype then
-    notify.event(actor.owner, actor.tile, E.UNIT_ACTION_FAILED,
+    local actor_type = actor.utype:rule_name()
+    notify.event(actor.owner, actor.tile, E.UNIT_ILLEGAL_ACTION,
       "A %s can only merge with another %s not receive supply from a %s",
-      actor_name, actor_name, target_name
+      actor_type, actor_type, target.utype:rule_name()
     )
   else
     log.error("This should be unreachable. actor=%s, target=%s", 
-        actor_name, target_name)
+              unit_tag(actor), unit_tag(target))
   end
 end
 signal.connect("action_started_unit_unit", "resupply_action_handler")
 
 -- Automatic resupply at turn start
 function auto_resupply_tile(tile)
-  if tile:num_units() <= 0 then return end -- Skip empty tiles
+  if tile:num_units() <= 1 then return end -- Skip empty tiles
   local supplier = best_supplier(tile)
   while supplier and supplier:exists() do
-    resupply_tile(supplier)
-    if supplier:exists() then
-      return -- All units must have been fully supplied if this still exists
-    else
-      supplier = best_supplier(tile) -- If exhausted, get the next best supplier
+    local old_hp = supplier.hp
+    local safe_supplier = safe_unit(supplier)
+    local received = resupply_tile(supplier)
+    for unit, heal in pairs(received) do
+      if heal > 0 then
+        notify.event(unit.owner, unit.tile, E.MY_UNIT_WAS_HEALED,
+                     "%s received supplies from %s restoring %d hitpoints.",
+                     capitalise(unit_display_tag(unit)),
+                     safe_supplier:display_tag(unit.owner), heal)
+      end
+    end
+    local supply_tag = safe_supplier:display_tag()
+    local supply_owner = safe_supplier.safe_owner.ref
+    local supply_tile = safe_supplier.tile
+    if supply_owner and supply_owner:exists() then
+      for unit, heal in pairs(received) do
+        if heal > 0 and unit.owner ~= supply_owner then
+          notify.event(supply_owner, supply_tile, E.MY_UNIT_DID_HEAL,
+                       "%s resupplied %s for %d hitpoints.",
+                       capitalise(supply_tag),
+                       unit_display_tag(unit, supply_owner), heal)
+        end
+      end
+      if supplier:exists() then
+        return -- All units must have been fully supplied if this still exists
+      else
+        notify.event(supply_owner, supply_tile, E.MY_UNIT_DID_HEAL,
+                     "%s was exhausted after resupplying local units " ..
+                     "for %d hitpoints.",
+                     capitalise(supply_tag), old_hp)
+        supplier = best_supplier(tile) -- If exhausted, get the next best supplier
+      end
     end
   end
 end
@@ -172,26 +338,6 @@ function auto_resupply_phase()
   end
 end
 signal.connect("turn_begin", "auto_resupply_phase")
-
--- Attacking supply units in cities
-function citizens_mount_defence(city, attacker)
-  -- TODO: Calculate chance of citizen defence
-  return false
-end
-
-function attackers_steal_supplies(attacker, city)
-  -- TODO: On fail, calculate stolen supplies
-end
-
-function supply_attacked_in_city_handler(action, actor, target)
-  if action ~= "Attack" then return end
-  local city = target:city()
-  if not city then return end
-  if not tile_has_only_suppliers(target) then return end
-  if citizens_mount_defence(city, actor) then return end
-  attackers_steal_supplies(actor, city)
-end
-signal.connect("action_started_unit_units", "supply_attacked_in_city_handler")
 
 --------------------------
 -- End of Unit Resupply --

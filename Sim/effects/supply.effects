@@ -1,12 +1,3 @@
-[effect_resupply_move_cost]
-type="Action_Success_Actor_Move_Cost"
-value=9 ; 9 frags = 1MP - Changing this will also require modifying 
-        ;                 `actionenabler_resupply` in `game.ruleset`
-reqs={
-    "type",   "name",          "range"
-    "Action", "User Action 1", "Local" ; Resupply action
-}
-
 ; This helps prevent supply units getting picked as defenders
 [effect_supply_weak_defence]
 type="Fortify_Defense_Bonus"

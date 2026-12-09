@@ -71,7 +71,7 @@ ui_name_suicide_attack="%sExplode Missile%s"
 ui_name_conquer_city_2="%sConquer City from non native%s"
 ui_name_transport_disembark_2="%sDisembark from non native%s"
 
-ui_name_user_action_1                = _("%sResupply%s")
+ui_name_user_action_1                = _("%sTake Supplies from%s")
 user_action_1_target_kind            = "individual units"
 user_action_1_min_range              = 0
 user_action_1_max_range              = 0
