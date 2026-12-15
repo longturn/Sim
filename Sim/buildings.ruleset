@@ -1474,12 +1474,12 @@ sound="b_city_hall"
 sound_alt="b_generic"
 reqs={"type","name","range"
 "Tech","Refining","World"
-"Extra","Oil","City"
+"ExtraFlag","Oil","City"
 }
 build_cost=200
 upkeep=0
 sabotage=100
-helptext=" Oil refinery creates huge profit for its owner. Each city with a refinery gets 30 gold per oil rig within its radius. The oil tile must be mined and contain a railroad."
+helptext="Oil refinery creates huge profit for its owner. Each city with a refinery gets 30 gold per oil rig within its radius. The oil tile must be mined and contain a railroad, or be supplied by trade route with an extractor and warehouse."
 
 [building_93]
 name=_("Office of Hansa")

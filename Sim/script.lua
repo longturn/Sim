@@ -14,6 +14,8 @@
 -- file called 'default.lua'. The one loaded if your ruleset
 -- does not provide an override is default/default.lua.
 
+require("ResourceRoutes")
+
 function city_has_any_building(city)
   local index = 0
   while true do

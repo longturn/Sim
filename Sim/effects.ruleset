@@ -2643,6 +2643,7 @@ type="Tile_Workable"
 value=1
 reqs={"type","name","range","present"
 "Terrain","Inaccessible","Local",FALSE
+"Extra", "Extractor", "Local", FALSE
 }
 
 [effect_332]
@@ -3533,13 +3534,31 @@ reqs={"type","name","range"
 "OutputType","shield","Local"
 }
 
-[effect_476]
+[effect_coal_warehouse_industrialisation]
+type="Output_Add_Tile"
+value=4
+reqs={"type","name","range"
+"Tech","Industrialization","Player"
+"Extra","Coal Warehouse","Local"
+"OutputType","Shield","Local"
+}
+
+[effect_coal_industrialisation_pollution]
+type="Pollu_Prod_Pct"
+value=25
+reqs={"type", "name", "range", "present"
+"Tech", "Industrialization", "Player", TRUE
+"Extra", "Mine", "Local", TRUE
+"Extra", "Coal", "Local", TRUE
+"Extra", "Coal Warehouse", "Local", FALSE
+}
+
+[effect_coal_warehouse_industrialisation_pollution]
 type="Pollu_Prod_Pct"
 value=25
 reqs={"type","name","range"
 "Tech","Industrialization","Player"
-"Extra","Mine","Local"
-"Extra","Coal","Local"
+"Extra","Coal Warehouse","Local"
 }
 
 [effect_477]
@@ -3569,7 +3588,247 @@ reqs={"type","name","range"
 "Building","Shopping Mall","City"
 }
 
-[effect_481]
+[effect_gold_warehouse]
+type="Output_Add_Tile"
+value=6
+reqs={"type", "name", "range", "present"
+"Extra", "Gold Warehouse", "Local", TRUE
+"OutputType", "Trade", "Local", TRUE
+}
+
+[effect_iron_warehouse]
+type="Output_Add_Tile"
+value=6
+reqs={"type", "name", "range", "present"
+"Extra", "Iron Warehouse", "Local", TRUE
+"OutputType", "Shield", "Local", TRUE
+}
+
+[effect_game_warehouse_food]
+type="Output_Add_Tile"
+value=3
+reqs={"type", "name", "range", "present"
+"Extra", "Game Warehouse", "Local", TRUE
+"OutputType", "Food", "Local", TRUE
+}
+
+[effect_game_warehouse_shields]
+type="Output_Add_Tile"
+value=1
+reqs={"type", "name", "range", "present"
+"Extra", "Game Warehouse", "Local", TRUE
+"OutputType", "Shield", "Local", TRUE
+}
+
+[effect_furs_warehouse_food]
+type="Output_Add_Tile"
+value=1
+reqs={"type", "name", "range", "present"
+"Extra", "Furs Warehouse", "Local", TRUE
+"OutputType", "Food", "Local", TRUE
+}
+
+[effect_furs_warehouse_trade]
+type="Output_Add_Tile"
+value=3
+reqs={"type", "name", "range", "present"
+"Extra", "Furs Warehouse", "Local", TRUE
+"OutputType", "Trade", "Local", TRUE
+}
+
+[effect_coal_warehouse]
+type="Output_Add_Tile"
+value=5
+reqs={"type", "name", "range", "present"
+"Extra", "Coal Warehouse", "Local", TRUE
+"OutputType", "Shield", "Local", TRUE
+}
+
+[effect_fish_warehouse]
+type="Output_Add_Tile"
+value=3
+reqs={"type", "name", "range", "present"
+"Extra", "Fish Warehouse", "Local", TRUE
+"OutputType", "Food", "Local", TRUE
+}
+
+[effect_fruit_warehouse_food]
+type="Output_Add_Tile"
+value=4
+reqs={"type", "name", "range", "present"
+"Extra", "Fruit Warehouse", "Local", TRUE
+"OutputType", "Food", "Local", TRUE
+}
+
+[effect_fruit_warehouse_trade]
+type="Output_Add_Tile"
+value=2
+reqs={"type", "name", "range", "present"
+"Extra", "Fruit Warehouse", "Local", TRUE
+"OutputType", "Trade", "Local", TRUE
+}
+
+[effect_gems_warehouse]
+type="Output_Add_Tile"
+value=4
+reqs={"type", "name", "range", "present"
+"Extra", "Gems Warehouse", "Local", TRUE
+"OutputType", "Trade", "Local", TRUE
+}
+
+[effect_buffalo_warehouse_food]
+type="Output_Add_Tile"
+value=1
+reqs={"type", "name", "range", "present"
+"Extra", "Buffalo Warehouse", "Local", TRUE
+"OutputType", "Food", "Local", TRUE
+}
+
+[effect_buffalo_warehouse_shields]
+type="Output_Add_Tile"
+value=3
+reqs={"type", "name", "range", "present"
+"Extra", "Buffalo Warehouse", "Local", TRUE
+"OutputType", "Shield", "Local", TRUE
+}
+
+[effect_wheat_warehouse]
+type="Output_Add_Tile"
+value=3
+reqs={"type", "name", "range", "present"
+"Extra", "Wheat Warehouse", "Local", TRUE
+"OutputType", "Food", "Local", TRUE
+}
+
+[effect_peat_warehouse]
+type="Output_Add_Tile"
+value=4
+reqs={"type", "name", "range", "present"
+"Extra", "Peat Warehouse", "Local", TRUE
+"OutputType", "Shield", "Local", TRUE
+}
+
+[effect_pheasant_warehouse_food]
+type="Output_Add_Tile"
+value=3
+reqs={"type", "name", "range", "present"
+"Extra", "Pheasant Warehouse", "Local", TRUE
+"OutputType", "Food", "Local", TRUE
+}
+
+[effect_pheasant_warehouse_shields]
+type="Output_Add_Tile"
+value=2
+reqs={"type", "name", "range", "present"
+"Extra", "Pheasant Warehouse", "Local", TRUE
+"OutputType", "Shield", "Local", TRUE
+}
+
+[effect_ivory_warehouse_food]
+type="Output_Add_Tile"
+value=1
+reqs={"type", "name", "range", "present"
+"Extra", "Ivory Warehouse", "Local", TRUE
+"OutputType", "Food", "Local", TRUE
+}
+
+[effect_ivory_warehouse_shields]
+type="Output_Add_Tile"
+value=1
+reqs={"type", "name", "range", "present"
+"Extra", "Ivory Warehouse", "Local", TRUE
+"OutputType", "Shield", "Local", TRUE
+}
+
+[effect_ivory_warehouse_trade]
+type="Output_Add_Tile"
+value=4
+reqs={"type", "name", "range", "present"
+"Extra", "Ivory Warehouse", "Local", TRUE
+"OutputType", "Trade", "Local", TRUE
+}
+
+[effect_silk_warehouse_shields]
+type="Output_Add_Tile"
+value=2
+reqs={"type", "name", "range", "present"
+"Extra", "Silk Warehouse", "Local", TRUE
+"OutputType", "Shield", "Local", TRUE
+}
+
+[effect_silk_warehouse_trade]
+type="Output_Add_Tile"
+value=3
+reqs={"type", "name", "range", "present"
+"Extra", "Silk Warehouse", "Local", TRUE
+"OutputType", "Trade", "Local", TRUE
+}
+
+[effect_spice_warehouse_food]
+type="Output_Add_Tile"
+value=2
+reqs={"type", "name", "range", "present"
+"Extra", "Spice Warehouse", "Local", TRUE
+"OutputType", "Food", "Local", TRUE
+}
+
+[effect_spice_warehouse_trade]
+type="Output_Add_Tile"
+value=4
+reqs={"type", "name", "range", "present"
+"Extra", "Spice Warehouse", "Local", TRUE
+"OutputType", "Trade", "Local", TRUE
+}
+
+[effect_whales_warehouse_food]
+type="Output_Add_Tile"
+value=2
+reqs={"type", "name", "range", "present"
+"Extra", "Whales Warehouse", "Local", TRUE
+"OutputType", "Food", "Local", TRUE
+}
+
+[effect_whales_warehouse_shields]
+type="Output_Add_Tile"
+value=1
+reqs={"type", "name", "range", "present"
+"Extra", "Whales Warehouse", "Local", TRUE
+"OutputType", "Shield", "Local", TRUE
+}
+
+[effect_whales_warehouse_trade]
+type="Output_Add_Tile"
+value=2
+reqs={"type", "name", "range", "present"
+"Extra", "Whales Warehouse", "Local", TRUE
+"OutputType", "Trade", "Local", TRUE
+}
+
+[effect_wine_warehouse_shields]
+type="Output_Add_Tile"
+value=3
+reqs={"type", "name", "range", "present"
+"Extra", "Wine Warehouse", "Local", TRUE
+"OutputType", "Shield", "Local", TRUE
+}
+
+[effect_wine_warehouse_trade]
+type="Output_Add_Tile"
+value=4
+reqs={"type", "name", "range", "present"
+"Extra", "Wine Warehouse", "Local", TRUE
+"OutputType", "Trade", "Local", TRUE
+}
+
+[effect_oil_warehouse]
+type="Output_Add_Tile"
+value=4
+reqs={"type", "name", "range", "present"
+"Extra", "Oil Warehouse", "Local", TRUE
+"OutputType", "Shield", "Local", TRUE
+}
+
+[effect_oil_mine_refining]
 type="Output_Add_Tile"
 value=5
 reqs={"type","name","range"
@@ -3579,13 +3838,33 @@ reqs={"type","name","range"
 "Tech","Refining","Player"
 }
 
-[effect_482]
+[effect_oil_warehouse_refining]
+type="Output_Add_Tile"
+value=5
+reqs={"type","name","range"
+"Extra","Oil Warehouse","Local"
+"OutputType","Shield","Local"
+"Tech","Refining","Player"
+}
+
+[effect_oil_refinery]
 type="Output_Add_Tile"
 value=30
 reqs={"type","name","range"
 "Extra","Mine","Local"
 "Extra","Oil","Local"
 "OutputType","gold","Local"
+"Tech","The Corporation","World"
+"Building","Oil Refinery","City"
+"Extra","Railroad","Local"
+}
+
+[effect_oil_warehouse_refinery]
+type="Output_Add_Tile"
+value=30
+reqs={"type","name","range"
+"Extra","Oil Warehouse","Local"
+"OutputType","Gold","Local"
 "Tech","The Corporation","World"
 "Building","Oil Refinery","City"
 "Extra","Railroad","Local"

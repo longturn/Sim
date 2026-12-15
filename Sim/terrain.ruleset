@@ -26,6 +26,9 @@ flags={"name","helptxt"
 extra_flags={"name","helptxt"
 "ParadropFrom","Units can paradrop from this tile."
 "DiplomatDefense","Diplomatic units get a 25% defense bonus in diplomatic fights."
+"Tradeable", "Can be extracted and supplied to distant locations."
+"Warehouse", "Has been supplied from elsewhere."
+"Oil", "Grants access to oil-based technologies."
 "IrrigationSource",""
 "AllowsFarmlandOnDesert",""
 }
@@ -360,7 +363,7 @@ cooler_wetter_result="none"
 cooler_drier_result="none"
 flags="NoBarbs","NoCities","CanHaveRiver","Frozen","Oil"
 property_frozen=100
-native_to="Missile","Land","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
+native_to="Missile","Land","Resource","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
 color.r=232
 color.g=232
 color.b=232
@@ -403,7 +406,7 @@ flags="CanHaveRiver","Oil"
 property_tropical=50
 property_temperate=20
 property_dry=100
-native_to="Missile","Land","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
+native_to="Missile","Land","Resource","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
 color.r=214
 color.g=185
 color.b=106
@@ -450,7 +453,7 @@ property_foliage=50
 property_temperate=50
 property_cold=20
 property_wet=20
-native_to="Missile","Land","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
+native_to="Missile","Land","Resource","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
 color.r=43
 color.g=107
 color.b=19
@@ -491,7 +494,7 @@ cooler_drier_result="Tundra"
 flags="Starter","CanHaveRiver"
 property_green=50
 property_temperate=50
-native_to="Missile","Land","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
+native_to="Missile","Land","Resource","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
 color.r=11
 color.g=138
 color.b=4
@@ -532,7 +535,7 @@ cooler_drier_result="none"
 flags="Starter","CanHaveRiver","Resort"
 property_mountainous=30
 property_green=50
-native_to="Missile","Land","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
+native_to="Missile","Land","Resource","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
 color.r=24
 color.g=97
 color.b=5
@@ -577,7 +580,7 @@ flags="CanHaveRiver"
 property_foliage=50
 property_tropical=50
 property_wet=50
-native_to="Missile","Land","Small Land","Non Military","Merchant","Helicopter","Air", "Tribe"
+native_to="Missile","Land","Resource","Small Land","Non Military","Merchant","Helicopter","Air", "Tribe"
 color.r=55
 color.g=156
 color.b=38
@@ -617,7 +620,7 @@ cooler_wetter_result="none"
 cooler_drier_result="none"
 flags="CanHaveRiver","Resort"
 property_mountainous=70
-native_to="Missile","Land","Small Land","Non Military","Merchant","Helicopter","Air", "Tribe"
+native_to="Missile","Land","Resource","Small Land","Non Military","Merchant","Helicopter","Air", "Tribe"
 color.r=129
 color.g=127
 color.b=118
@@ -662,7 +665,7 @@ cooler_drier_result="Desert"
 flags="Starter","CanHaveRiver"
 property_green=50
 property_temperate=50
-native_to="Missile","Land","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
+native_to="Missile","Land","Resource","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
 color.r=122
 color.g=156
 color.b=46
@@ -704,7 +707,7 @@ property_tropical=10
 property_temperate=10
 property_cold=10
 property_wet=100
-native_to="Missile","Land","Small Land","Non Military","Merchant","Helicopter","Air", "Tribe"
+native_to="Missile","Land","Resource","Small Land","Non Military","Merchant","Helicopter","Air", "Tribe"
 color.r=48
 color.g=85
 color.b=97
@@ -745,7 +748,7 @@ cooler_wetter_result="Glacier"
 cooler_drier_result="Desert"
 flags="NoBarbs","CanHaveRiver"
 property_cold=50
-native_to="Missile","Land","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
+native_to="Missile","Land","Resource","Small Land","Non Military","Big Land","Merchant","Helicopter","Air", "Tribe"
 color.r=188
 color.g=188
 color.b=188
@@ -881,7 +884,7 @@ shield=2
 identifier="x"
 
 [extraui]
-ui_name_base_fortress="?gui_type:Build Fort/Fortress/Buoy/Resort"
+ui_name_base_fortress="?gui_type:Build Fort/Fortress/Buoy/Improvement"
 ui_name_base_airbase="?gui_type:Build Airstrip/Airbase"
 
 ; /* <-- avoid gettext warnings
@@ -1019,6 +1022,7 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Iron","Game","Furs","Coal","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 Gold is a malleable metal that has been the source of wealth for thousands of\
  years. Due to its ubiquity in nature it has traditionally been used as a hard\
@@ -1026,6 +1030,27 @@ Gold is a malleable metal that has been the source of wealth for thousands of\
 "), _("\
 Gold, when found on a Glacier, Hills, or Mountain tile, gives 6 more trade.\
  For more information, review the help for the individual tile types.\
+")
+
+[extra_gold_warehouse]
+name=_("Gold Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.gold_warehouse"
+graphic_alt="ts.gold"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Gold is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_1]
@@ -1039,12 +1064,34 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Game","Furs","Coal","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 Iron ore can be forged into a variety of metals that can be used to make\
  machines, armor, and many other useful things.\
 "), _("\
 Iron, when found on a Mountain tile, gives 3 more shields.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_iron_warehouse]
+name=_("Iron Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.iron_warehouse"
+graphic_alt="ts.iron"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Iron is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_2]
@@ -1058,12 +1105,34 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Furs","Coal","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 Wild \"Game\" has been a source of food and tools for hunter-gathers in the\
  ancient past all the way to modern times.\
 "), _("\
 Game, when found on a Tundra tile, gives 2 more food and 1 more shield.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_game_warehouse]
+name=_("Game Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.game_warehouse"
+graphic_alt="ts.tundra_game"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Game is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_3]
@@ -1077,11 +1146,33 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Coal","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 The fur trade has been source of food and trade for thousands of years.\
 "), _("\
 Furs, when found on a Tundra tile, gives 1 more food and 3 more trade.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_furs_warehouse]
+name=_("Furs Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.furs_warehouse"
+graphic_alt="ts.furs"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+These Furs are supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_4]
@@ -1095,6 +1186,7 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 Coal is a hard black ore that is easily mined. When burned it produces a very\
  hot fire useful for many purposes. In modern times, burning coal produces the\
@@ -1102,6 +1194,27 @@ Coal is a hard black ore that is easily mined. When burned it produces a very\
 "), _("\
 Coal, when found on a Hills tile, gives 2 more shields.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_coal_warehouse]
+name=_("Coal Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.coal_warehouse"
+graphic_alt="ts.coal"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Coal is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_5]
@@ -1115,12 +1228,34 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 The fishing industry has been a source of food for all civilizations for all\
  time.\
 "), _("\
 Fish, when found on an Ocean tile, gives 2 more food.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_fish_warehouse]
+name=_("Fish Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.fish_warehouse"
+graphic_alt="ts.fish"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Fish is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_6]
@@ -1134,12 +1269,34 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fish","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 The picking and cultivation of fruit has been a source of food for hunter-gathers\
  in the ancient past all the way to modern times.\
 "), _("\
 Fruit, when found on a Jungle tile, gives 3 more food and 1 more trade.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_fruit_warehouse]
+name=_("Fruit Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.fruit_warehouse"
+graphic_alt="ts.fruit"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Fruit is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_7]
@@ -1153,6 +1310,7 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fish","Fruit","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 Freeciv21 combines all valuable stones used in jewelry and other important\
  artifacts, such as diamonds and rubies, into the word \"gems\". These precious\
@@ -1160,6 +1318,27 @@ Freeciv21 combines all valuable stones used in jewelry and other important\
 "), _("\
 Gems, when found on a Jungle tile, gives 4 more trade.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_gems_warehouse]
+name=_("Gems Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.gems_warehouse"
+graphic_alt="ts.gems"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+These Gems are supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_8]
@@ -1173,12 +1352,34 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fish","Fruit","Gems","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 Buffalo have been a source of food and tools for thousands of years,\
  especially on the plains of North America.\
 "), _("\
 Buffalo, when found on a Plains tile, gives 2 more shields.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_buffalo_warehouse]
+name=_("Buffalo Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.buffalo_warehouse"
+graphic_alt="ts.buffalo"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Buffalo is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_9]
@@ -1192,12 +1393,34 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fish","Fruit","Gems","Buffalo","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 The cultivation and discovery of wheat greatly increased the ability of\
  civilizations to produce food for ever larger nations.\
 "), _("\
 Wheat, when found on a Plains tile, gives 2 more food.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_wheat_warehouse]
+name=_("Wheat Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.wheat_warehouse"
+graphic_alt="ts.wheat"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Wheat is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_10]
@@ -1231,6 +1454,7 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Pheasant","Resources","Ivory","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 Peat is an accumulation of partially decayed vegetation or organic matter.\
  It is unique to naturally wet areas such as swamps and bogs. It can be burned\
@@ -1238,6 +1462,27 @@ Peat is an accumulation of partially decayed vegetation or organic matter.\
 "), _("\
 Peat, when found on a Swamp tile, gives 4 more shields.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_peat_warehouse]
+name=_("Peat Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.peat_warehouse"
+graphic_alt="ts.peat"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Peat is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_12]
@@ -1251,12 +1496,34 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Resources","Ivory","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 The hunting of Pheasant and other game birds has been a source of food\
  for many civilizations.\
 "), _("\
 Pheasant, when found on a Forest tile, gives 2 more food.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_pheasant_warehouse]
+name=_("Pheasant Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.pheasant_warehouse"
+graphic_alt="ts.fruit"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Pheasant is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_13]
@@ -1289,6 +1556,7 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Silk","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 The hunting of animals with tusks such as arctic walrus has been a source of\
  food, energy, and trade for many civilizations throughout history.\
@@ -1296,6 +1564,27 @@ The hunting of animals with tusks such as arctic walrus has been a source of\
 Ivory, when found on a Glacier tile, gives 1 more food, 1 more shield, and 4\
  more trade.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_ivory_warehouse]
+name=_("Ivory Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.ivory_warehouse"
+graphic_alt="ts.arctic_ivory"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Ivory is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_15]
@@ -1309,6 +1598,7 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Spice","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 The discovery of the silkworm and the ability to create garments and other\
  important artifacts from the produced silk has been a source of trade for\
@@ -1316,6 +1606,27 @@ The discovery of the silkworm and the ability to create garments and other\
 "), _("\
 Silk, when found on a Forest tile, gives 3 more trade.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_silk_warehouse]
+name=_("Silk Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.silk_warehouse"
+graphic_alt="ts.silk"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Silk is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_16]
@@ -1329,12 +1640,34 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Whales","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 Freeciv21 combines all the varying types of valuable spices used in trade\
  into a single resource called \"Spice\".\
 "), _("\
 Spice(s), when found on a Swamp tile, gives 1 more food and 4 more trade.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_spice_warehouse]
+name=_("Spice Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.spice_warehouse"
+graphic_alt="ts.spice"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Spice is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_17]
@@ -1348,6 +1681,7 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Wine","Oil"
+flags="Tradeable"
 helptext       = _("\
 The hunting of whales has been an important source of food and energy for\
  many civilizations. The modern world no longer needs the whale blubber\
@@ -1355,6 +1689,27 @@ The hunting of whales has been an important source of food and energy for\
 "), _("\
 Whales, when found on an Ocean tile, gives 1 more food and 1 more shield.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_whales_warehouse]
+name=_("Whales Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.whales_warehouse"
+graphic_alt="ts.whales"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+These Whales are supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_18]
@@ -1368,12 +1723,34 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Whales","Oil"
+flags="Tradeable"
 helptext       = _("\
 The fermentation of grapes into wine has been a source of trade between\
  nations for thousands of years.\
 "), _("\
 Wine, when found on a Hills tile, gives 4 more trade.\
  For more information, review the help for the individual tile type.\
+")
+
+[extra_wine_warehouse]
+name=_("Wine Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.wine_warehouse"
+graphic_alt="ts.wine"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse"
+helptext=_("\
+This Wine is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_19]
@@ -1387,12 +1764,34 @@ buildable=FALSE
 build_time=0
 removal_time=0
 conflicts="Gold","Iron","Game","Furs","Coal","Fish","Fruit","Gems","Buffalo","Wheat","Oasis","Peat","Pheasant","Resources","Ivory","Silk","Spice","Whales","Wine"
+flags="Tradeable", "Oil"
 helptext       = _("\
 The discovery of oil and the production of fuel and other derivative\
  petroleum products has revolutionized the modern world.\
 "), _("\
 Oil, when found on a Glacier or Desert tile, gives 2 more shields.\
  For more information, review the help for the individual tile types.\
+")
+
+[extra_oil_warehouse]
+name=_("Oil Warehouse")
+category="Infra"
+rmcauses="Pillage"
+graphic="ts.oil_warehouse"
+graphic_alt="ts.oil"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+buildable=FALSE
+build_time=0
+removal_time=0
+conflicts="Mine", "Oil Well", "Resort", "Cultural Site", "Farmland"
+flags="Warehouse", "Oil"
+helptext=_("\
+This Oil is supplied by a trade route. If the route is disrupted, it will\
+ disappear.\
+"), _("
+Pillaging the warehouse will release the resource to be moved.\
 ")
 
 [extra_20]
@@ -1496,6 +1895,7 @@ helptext=_("Oil platforms allow cities with Offshore Platforms to get an extra\
 name=_("Resort")
 category="Infra"
 causes="Base"
+rmcauses="Pillage"
 graphic="base.resort"
 graphic_alt="tx.village"
 activity_gfx="unit.resort"
@@ -1519,6 +1919,7 @@ helptext=_("Resort can be built on hills and mountains. It can coexist with\
 name=_("Cultural Site")
 category="Infra"
 causes="Base"
+rmcauses="Pillage"
 graphic="base.cultural_site"
 graphic_alt="tx.village"
 activity_gfx="unit.cultural_site"
@@ -1537,6 +1938,56 @@ helptext=_("Cultural sites can be built on ruins to preserve them for later\
  generations. It can coexist with irrigation, but not with farmland, mines, or\
  resorts. The city population uses it for sacred pilgrimage, or tourism\
  resulting in additional Trade produced in the city.")
+
+[extra_extractor]
+name=_("Extractor")
+category="Infra"
+causes="Base"
+rmcauses="Pillage"
+graphic="base.extractor"
+graphic_alt="tx.village"
+activity_gfx="unit.extractor"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+reqs={"type",      "name",       "range",  "present"
+      "Tech",      "Trade",      "Player", TRUE
+      "CityTile",  "Center",     "Local",  FALSE
+      "ExtraFlag", "Warehouse",  "Local",  FALSE
+      "ExtraFlag", "Tradeable",  "Local",  TRUE
+}
+build_time=9
+removal_time=0
+native_to="Resource"
+flags="NativeTile", "ShowFlag"
+helptext=_("Sets up the start point of a trade route that extracts this\
+ resource and allows it to be delivered to a destination tile.\
+"), _("\
+Cities cannot work tiles that contain an Extractor.\
+")
+
+[extra_warehouse]
+name=_("Warehouse")
+category="Infra"
+causes="Base"
+rmcauses="Pillage"
+graphic="None"
+activity_gfx="unit.warehouse"
+act_gfx_alt="unit.buoy"
+rmact_gfx="None"
+reqs={"type",      "name",       "range",  "present"
+      "Tech",      "Trade",      "Player", TRUE
+      "UnitClass", "Resource",   "Local",  TRUE
+      "ExtraFlag", "Warehouse",  "Local",  FALSE
+      "ExtraFlag", "Tradeable",  "Local",  FALSE
+}
+build_time=0
+removal_time=0
+flags="ShowFlag"
+helptext=_("Sets the destination for a resource trade route. The city will gain\
+ access to this special resource as well as bonus output.\
+"), _("Limited to one warehouse per tile and it cannot be placed on another\
+ special resource.\
+")
 
 [extra_25]
 name=_("Pollution")
@@ -1848,7 +2299,6 @@ helptext=_("Buoys may be built in the ocean (by units on a sea-going vessel) to 
 [extra_35]
 name=_("Ruins")
 category="Bonus"
-causes="Base"
 rmcauses="Pillage", "Disappear"
 disappearance_reqs={
   "type",   "name",          "range",  "present"
@@ -2012,6 +2462,16 @@ gui_type = "Other"
 extra="Cultural Site"
 gui_type="Other"
 
+[base_extractor]
+extra="Extractor"
+gui_type="Other"
+border_sq=0
+vision_main_sq=0
+
+[base_warehouse]
+extra="Warehouse"
+gui_type="Other"
+
 [base_1]
 extra="Fort"
 gui_type="Fortress"
@@ -2038,10 +2498,6 @@ gui_type="Other"
 extra="Buoy"
 gui_type="Other"
 vision_main_sq=5
-
-[base_7]
-extra="Ruins"
-gui_type="Other"
 
 ; /* <-- avoid gettext warnings
 ;
