@@ -77,6 +77,12 @@ user_action_1_min_range              = 0
 user_action_1_max_range              = 0
 user_action_1_actor_consuming_always = FALSE
 
+ui_name_user_action_2                = _("%sInfo%s")
+user_action_2_target_kind            = "tiles"
+user_action_2_min_range              = 0
+user_action_2_max_range              = 99999
+user_action_2_actor_consuming_always = FALSE
+
 ; /* <-- avoid gettext warnings
 ;
 ; Action enablers:
@@ -133,6 +139,27 @@ target_reqs =
       "UnitFlag", "Mergeable", "Local", TRUE
       "UnitState", "Transported", "Local", FALSE
       ; Changing this will require modifying `is_supplier` in script.lua
+    }
+
+[actionenabler_info_extractor]
+action      = "User Action 2" ; Info
+target_reqs =
+    { "type",  "name",      "range", "present"
+      "Extra", "Extractor", "Local", TRUE
+    }
+
+[actionenabler_info_warehouse]
+action      = "User Action 2" ; Info
+target_reqs =
+    { "type",  "name",      "range", "present"
+      "ExtraFlag", "Warehouse", "Local", TRUE
+    }
+
+[actionenabler_info_resource]
+action      = "User Action 2" ; Info
+actor_reqs  =
+    { "type",      "name",     "range", "present"
+      "UnitClass", "Resource", "Local", TRUE
     }
 
 [actionenabler_0]
